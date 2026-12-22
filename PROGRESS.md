@@ -2,7 +2,7 @@
 
 ## Current status
 
-The implementation and operating documentation are committed to the default branch. Local unit/API tests, package wheel creation, and a live local HTTP smoke test pass in the available Python 3.13 environment. Remote CI identified a lint-only issue; a focused correction is being pushed and the new workflow run will be checked.
+The implementation and documentation are committed to the default branch. The latest CI run is green on Python 3.11, 3.12, and 3.13. Local tests, wheel creation, and live API smoke tests also pass. City-specific model calibration and hosted production deployment remain outside the verified scope.
 
 ## Completed
 
@@ -16,24 +16,28 @@ The implementation and operating documentation are committed to the default bran
 - Python bytecode compilation passed.
 - Built a local wheel successfully using the installed build backend with build isolation disabled.
 - Installed the editable project locally with build isolation disabled; API health and OpenAPI endpoints returned HTTP 200.
-- Started the API locally and posted the example scenario; the health endpoint and simulation endpoint both returned HTTP 200.
+- Started the API locally and posted the example scenario; health and simulation endpoints both returned HTTP 200. All 3 example trips completed, representing 54 vehicles.
+- GitHub Actions run \`51080622240\` passed all three matrix jobs (Python 3.11, 3.12, and 3.13), including fresh checkout, package installation, Ruff lint, and pytest.
+- Corrected the three Ruff UP037 findings in commit \`94b7808e453fd71174842bec166240b33ed31a05\`; no checks were disabled or weakened.
+- Confirmed the \`main\` branch head is \`94b7808e453fd71174842bec166240b33ed31a05\` and the backup branch still points to the original commit.
 - Added README, implementation plan, changelog, and this progress record.
-- Pushed feature commit \`745d021d85281611099f0a6e9de89e567d9a059d\` and documentation commit \`a9286a3eb9554e5ba532620a6fec6617c730c776\` to \`main\`.
+- Pushed implementation commit \`745d021d85281611099f0a6e9de89e567d9a059d\`, documentation commit \`a9286a3eb9554e5ba532620a6fec6617c730c776\`, and lint-fix commit \`94b7808e453fd71174842bec166240b33ed31a05\` to \`main\`.
+- Searched the working project files for common credential/private-key patterns; no matches were found.
 
 ## Decisions and constraints
 
-- The GitHub connector exposes file/commit/tree/ref operations but not the Git tag-creation endpoint. The requested \`backup-before-agent\` tag could not be created; a backup branch was created instead.
-- Direct \`git clone\` failed because this environment cannot resolve \`github.com\`. Repository reads and writes are performed using the authorized GitHub connector. A clean clone/build test cannot be claimed.
+- The GitHub connector exposes file/commit/tree/ref operations but not the Git tag-creation endpoint. The requested \`backup-before-agent\` tag and a release tag could not be created; the exact starting commit is preserved by the \`backup-before-agent\` branch instead.
+- Direct \`git clone\` failed because this environment cannot resolve \`github.com\`. Repository reads and writes were performed using the authorized GitHub connector. GitHub Actions performed a fresh checkout and passed its install/lint/test matrix.
 - The environment already contains FastAPI, Pydantic, Uvicorn, pytest, and httpx. Editable installation and wheel creation succeeded with \`--no-build-isolation\`; build isolation tried to reach PyPI and failed because outbound DNS is unavailable.
-- Ruff was not installed in the isolated runtime. GitHub Actions installed Ruff and found three UP037 warnings in model return annotations. Those annotations are being corrected; local Ruff execution remains unavailable.
-- The first remote CI run installed the package successfully. Python 3.11 and 3.12 jobs failed at lint, so their tests were skipped. The Python 3.13 job was still running at the time of this update.
+- Ruff was not initially installed in the isolated runtime. GitHub Actions installed Ruff, reported three UP037 annotation findings, and passed after those annotations were corrected.
+- Dependabot opened PR #1 (setup-python 5 to 7) and PR #2 (checkout 4 to 7). Their recorded CI runs used the earlier commits that still contained the lint findings, so neither PR was merged. They remain open for a fresh review against the green default branch.
+- Docker is not installed in this runtime, so the Docker image itself was not built locally. The Dockerfile is committed; its image build remains unverified.
 - No deployment provider or credentials exist in the repository. Docker deployment files are prepared, but no live service was created.
 - No calibrated city dataset is included. The engine must be treated as a planning-grade demonstrator until independently calibrated.
 
 ## Pending
 
-- Verify the lint-fix commit and rerun CI on all supported Python versions.
-- Inspect the CI job conclusions and logs.
-- Tag a release only if the connector exposes an appropriate tag operation and CI passes.
-- Perform a clean clone and dependency installation in a network-enabled environment.
-- Complete calibration and approved production deployment before treating outputs as operational forecasts.
+- Review and rerun the two Dependabot action-major-version PRs against the current green default branch before merging either.
+- Build and run the Docker image in a Docker-enabled environment.
+- Create a backup tag and release tag once a tag-creation operation is available.
+- Complete calibration against a city-specific dataset and approved production deployment with authentication, TLS, rate limits, and monitoring before treating outputs as operational forecasts.

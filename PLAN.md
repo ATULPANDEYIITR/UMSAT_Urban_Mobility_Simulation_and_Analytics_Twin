@@ -17,8 +17,8 @@ Build a reproducible urban mobility simulation and analytics service around dire
 - [x] Add Python package metadata, environment example, and dependency declarations.
 - [x] Add CI, dependency update configuration, and a non-root Docker image.
 - [x] Document setup, API usage, model assumptions, configuration, deployment, and troubleshooting.
-- [ ] Run the repository's GitHub Actions workflow and inspect its completed result.
-- [ ] Perform a clean network-enabled clone/install/build/test from README instructions.
+- [x] Run the repository's GitHub Actions workflow and inspect its completed result on Python 3.11, 3.12, and 3.13.
+- [x] Verify a fresh GitHub Actions checkout, dependency installation, lint, and tests; build a wheel and smoke-test the documented API locally. A separate local git clone was blocked by outbound DNS.
 - [ ] Calibrate the model against a city-specific dataset and independently validate its predictions.
 - [ ] Deploy to an approved hosting environment with authentication, TLS, rate limits, and monitoring.
 

@@ -1,0 +1,20 @@
+{
+  "name": "Central district demonstration",
+  "duration_minutes": 60,
+  "time_step_minutes": 5,
+  "nodes": [
+    {"id": "A", "name": "Residential district", "latitude": 26.8467, "longitude": 80.9462},
+    {"id": "B", "name": "Business district", "latitude": 26.8500, "longitude": 80.9550},
+    {"id": "C", "name": "Transit hub", "latitude": 26.8560, "longitude": 80.9620}
+  ],
+  "roads": [
+    {"id": "A-B", "source": "A", "target": "B", "length_km": 1.4, "free_flow_speed_kph": 30, "capacity_vehicles_per_hour": 900, "lanes": 2},
+    {"id": "B-C", "source": "B", "target": "C", "length_km": 1.1, "free_flow_speed_kph": 25, "capacity_vehicles_per_hour": 700, "lanes": 2},
+    {"id": "A-C", "source": "A", "target": "C", "length_km": 3.2, "free_flow_speed_kph": 45, "capacity_vehicles_per_hour": 1200, "lanes": 3}
+  ],
+  "trips": [
+    {"id": "commute-001", "origin": "A", "destination": "C", "departure_minute": 0, "vehicle_count": 24},
+    {"id": "commute-002", "origin": "A", "destination": "C", "departure_minute": 5, "vehicle_count": 18},
+    {"id": "commute-003", "origin": "B", "destination": "C", "departure_minute": 10, "vehicle_count": 12}
+  ]
+}

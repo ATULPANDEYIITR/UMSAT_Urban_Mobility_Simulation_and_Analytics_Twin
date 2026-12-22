@@ -18,7 +18,7 @@ class MobilityNode(StrictModel):
     longitude: float | None = Field(default=None, ge=-180, le=180)
 
     @model_validator(mode="after")
-    def coordinates_are_paired(self) -> "MobilityNode":
+    def coordinates_are_paired(self) -> MobilityNode:
         if (self.latitude is None) != (self.longitude is None):
             raise ValueError("latitude and longitude must be supplied together")
         return self
@@ -35,7 +35,7 @@ class RoadSegment(StrictModel):
     enabled: bool = True
 
     @model_validator(mode="after")
-    def endpoints_must_differ(self) -> "RoadSegment":
+    def endpoints_must_differ(self) -> RoadSegment:
         if self.source == self.target:
             raise ValueError("road segment source and target must differ")
         return self
@@ -58,7 +58,7 @@ class SimulationScenario(StrictModel):
     time_step_minutes: int = Field(default=5, ge=1, le=60)
 
     @model_validator(mode="after")
-    def validate_network_and_workload(self) -> "SimulationScenario":
+    def validate_network_and_workload(self) -> SimulationScenario:
         node_ids = [node.id for node in self.nodes]
         road_ids = [road.id for road in self.roads]
         trip_ids = [trip.id for trip in self.trips]

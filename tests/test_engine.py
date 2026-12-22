@@ -262,3 +262,33 @@ def test_route_assignment_avoids_a_congested_direct_segment() -> None:
     assert outcomes[0].route_road_ids == ["direct"]
     assert outcomes[1].route_road_ids == ["direct"]
     assert outcomes[2].route_road_ids == ["detour-1", "detour-2"]
+
+
+def test_excessive_route_assignment_workload_is_rejected() -> None:
+    many_roads = [
+        {
+            "id": f"R{i}",
+            "source": "A",
+            "target": "B",
+            "length_km": 1,
+            "free_flow_speed_kph": 30,
+            "capacity_vehicles_per_hour": 500,
+        }
+        for i in range(10_000)
+    ]
+    many_trips = [
+        {
+            "id": f"T{i}",
+            "origin": "A",
+            "destination": "B",
+            "departure_minute": 0,
+        }
+        for i in range(1_001)
+    ]
+    with pytest.raises(ValidationError, match="route-assignment workload limit"):
+        scenario(
+            roads=many_roads,
+            trips=many_trips,
+            duration_minutes=1,
+            time_step_minutes=1,
+        )

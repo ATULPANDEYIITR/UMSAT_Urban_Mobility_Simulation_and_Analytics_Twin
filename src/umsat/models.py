@@ -87,6 +87,11 @@ class SimulationScenario(StrictModel):
                 "scenario exceeds the simulation workload limit; reduce trips, "
                 "duration, or time-step count"
             )
+        if len(self.trips) * len(self.roads) > 10_000_000:
+            raise ValueError(
+                "scenario exceeds the route-assignment workload limit; reduce trips "
+                "or road segments"
+            )
         return self
 
 

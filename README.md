@@ -117,7 +117,7 @@ Invalid payloads return HTTP 422 with validation details. The API is stateless: 
 | \`UMSAT_PORT\` | \`8000\` | TCP port, from 1 to 65,535. |
 | \`UMSAT_LOG_LEVEL\` | \`info\` | Uvicorn log level: \`critical\`, \`error\`, \`warning\`, \`info\`, \`debug\`, or \`trace\`. |
 
-Scenario limits protect the synchronous API from oversized requests: at most 2,000 nodes, 10,000 roads, 10,000 trips, and 250,000 calculated time-step/trip work units. Reduce trips, duration, or number of steps when the limit is exceeded.
+Scenario limits protect the synchronous API from oversized requests: at most 2,000 nodes, 10,000 roads, and 10,000 trips; no more than 250,000 time-step/trip work units; and no more than 10,000,000 trip/road route-assignment work units. Reduce trips, duration, time steps, or road segments when a limit is exceeded.
 
 ## Architecture
 

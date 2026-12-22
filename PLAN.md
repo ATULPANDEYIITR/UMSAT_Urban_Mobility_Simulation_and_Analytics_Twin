@@ -6,7 +6,7 @@ Build a reproducible urban mobility simulation and analytics service around dire
 
 ## Definition of done
 
-- [x] Validate network entities, IDs, references, numeric ranges, and scenario workload.
+- [x] Validate network entities, IDs, references, numeric ranges, time-step workload, and route-assignment workload.
 - [x] Represent directed road segments, road closures, capacities, speeds, and trip demand.
 - [x] Assign deterministic shortest-travel-time routes using departure-time network occupancy.
 - [x] Simulate vehicle-group movement in configurable time steps.
@@ -38,4 +38,4 @@ Build a reproducible urban mobility simulation and analytics service around dire
 - Interpret segment capacity as an effective whole-segment hourly capacity; the lane count is metadata.
 - Route each trip at departure based on the current step's estimated occupancy; movement is advanced in discrete time steps.
 - Keep the API stateless. No database, external data service, paid dependency, or credential is required by the current scope.
-- Bound input sizes and total step/trip work because simulation runs synchronously in the API process.
+- Bound input sizes, total step/trip work, and trip/road route-assignment work because simulation runs synchronously in the API process.

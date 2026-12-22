@@ -2,7 +2,7 @@
 
 ## Current status
 
-The implementation and documentation are committed to the default branch. The latest CI run is green on Python 3.11, 3.12, and 3.13. Local tests, wheel creation, and live API smoke tests also pass. City-specific model calibration and hosted production deployment remain outside the verified scope.
+The implementation and documentation are committed to the default branch. The latest CI run is green on Python 3.11, 3.12, and 3.13. Local tests (15 passing), wheel creation, and live API smoke tests also pass. City-specific model calibration and hosted production deployment remain outside the verified scope.
 
 ## Completed
 
@@ -12,7 +12,7 @@ The implementation and documentation are committed to the default branch. The la
 - Inspected all repository files, full tree, available commit history, issues, pull requests, releases, and workflow directory. No issues, pull requests, releases, or workflow files were present at baseline.
 - Baseline test: 1 existing placeholder test passed when run from a local snapshot.
 - Implemented the directed-road simulation model, Pydantic validation, congestion-aware route assignment, time-stepped vehicle movement, analytics, FastAPI interface, example scenario, tests, CI, Dependabot, packaging, environment example, and Dockerfile.
-- Expanded local suite: 14 tests passed.
+- Expanded local suite: 15 tests passed, including a regression test for route-assignment workload limits.
 - Python bytecode compilation passed.
 - Built a local wheel successfully using the installed build backend with build isolation disabled.
 - Installed the editable project locally with build isolation disabled; API health and OpenAPI endpoints returned HTTP 200.
@@ -37,6 +37,7 @@ The implementation and documentation are committed to the default branch. The la
 
 ## Pending
 
+- Verify GitHub Actions for the route-assignment workload hardening commit on all three Python versions.
 - Review and rerun the two Dependabot action-major-version PRs against the current green default branch before merging either.
 - Build and run the Docker image in a Docker-enabled environment.
 - Create a backup tag and release tag once a tag-creation operation is available.
